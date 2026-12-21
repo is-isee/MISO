@@ -9,7 +9,7 @@ C++17 ヘッダオンリー (`miso/include/miso/`) + CUDA バックエンド + M
 - `main` には触らない。`git push`、PR 作成、issue コメントは人間の指示があるときだけ。
 - 物理・数値スキーム・公開 API・依存ライブラリ・ディレクトリ構成の変更は、issue で合意する前に実装しない。
 - `data*/`, `figs/`, `build/` などの生成物ディレクトリを勝手に削除しない。
-- commit 前にフォーマッタ (clang-format, ruff) をかける。
+- commit 前にフォーマッタ (clang-format, cmake-format, ruff) をかける。
 
 ## ディレクトリ
 
@@ -35,6 +35,8 @@ cmake -B demo/mhd2d_vortex/build -S demo/mhd2d_vortex -DUSE_CUDA=OFF && cmake --
 find miso demo -type d -name build -prune -o -type f \
   \( -name "*.cpp" -o -name "*.hpp" -o -name "*.cu" -o -name "*.cuh" \) \
   -print0 | xargs -0 clang-format --dry-run --Werror -fallback-style=none
+find miso demo -type d -name build -prune -o -type f -name CMakeLists.txt \
+  -print0 | xargs -0 cmake-format -c .cmake-format.json --check
 ruff check pymiso && ruff format pymiso --check
 pytest pymiso/tests   # python -m pytest はリポジトリ直下の古い pymiso/__init__.py を拾うので使わない
 ```

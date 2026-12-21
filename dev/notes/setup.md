@@ -45,6 +45,22 @@ inline Real space_centered_4th(const Array3D<Real> &qq, Real dxyzi, int i, int j
 };
 ```
 
+## CMake
+
+### フォーマッター
+
+`pip install cmakelang` で入る `cmake-format` を使う。設定は `.cmake-format.json`。VSCode では拡張機能 `cheshirekow.cmake-format` を入れる。
+
+```shell
+# 自動修正
+find miso demo -type d -name build -prune -o -type f -name CMakeLists.txt \
+  -print0 | xargs -0 cmake-format -c .cmake-format.json -i
+
+# 検証のみ
+find miso demo -type d -name build -prune -o -type f -name CMakeLists.txt \
+  -print0 | xargs -0 cmake-format -c .cmake-format.json --check
+```
+
 ## Python
 
 ### リンター
