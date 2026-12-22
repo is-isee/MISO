@@ -10,8 +10,9 @@ jobs:
         uses: actions/checkout@v4
       - name: Install dependencies
         run: |
-          pip install clang-format
+          pip install clang-format cmakelang
           clang-format --version
+          cmake-format --version
       - name: Check format
         run: |
           mapfile -d '' files < <(find miso demo -type d -name build -prune -o -type f \
@@ -22,6 +23,16 @@ jobs:
           fi
           echo "Checking ${#files[@]} files"
           clang-format --dry-run --Werror -fallback-style=none "${files[@]}"
+      - name: Check CMake format
+        run: |
+          mapfile -d '' files < <(find miso demo -type d -name build -prune -o -type f \
+            -name CMakeLists.txt -print0)
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "::error::No CMakeLists.txt found; check the find paths."
+            exit 1
+          fi
+          echo "Checking ${#files[@]} files"
+          cmake-format -c .cmake-format.json --check "${files[@]}"
   default-build-type:
     runs-on: ubuntu-latest
     steps:

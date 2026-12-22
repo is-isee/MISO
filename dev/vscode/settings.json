@@ -13,5 +13,11 @@
     "editor.tabSize": 4,
     "editor.defaultFormatter": "charliermarsh.ruff"
   },
-  "ruff.configuration": "pyproject.toml"
+  "ruff.configuration": "pyproject.toml",
+  // CMake (Requires "cheshirekow.cmake-format" extension and `pip install cmakelang`.
+  // Format details are specified in .cmake-format.json.)
+  "[cmake]": {
+    "editor.tabSize": 4,
+    "editor.defaultFormatter": "cheshirekow.cmake-format"
+  }
 }
