@@ -8,15 +8,11 @@ function(miso_add_tests pattern suffix)
 
         add_executable(${target_name} ${test_src})
 
-        target_include_directories(${target_name}
-                                   PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+        target_include_directories(${target_name} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
         target_compile_definitions(
             ${target_name}
-            PRIVATE
-                INPUT_DATA_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../../../input_data/"
-        )
-        target_link_libraries(${target_name} PRIVATE MISO::MISO
-                                                     doctest::doctest)
+            PRIVATE INPUT_DATA_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../../../input_data/")
+        target_link_libraries(${target_name} PRIVATE MISO::MISO doctest::doctest)
         add_test(NAME ${target_name} COMMAND $<TARGET_FILE:${target_name}>)
     endforeach(test_src)
 endfunction(miso_add_tests)

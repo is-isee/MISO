@@ -1,8 +1,8 @@
 cmake_minimum_required(VERSION 3.18)
 project(MISO)
 
-# Default to Release. project() has already created an empty cache entry, so a
-# plain set(... CACHE) would be ignored; FORCE only when nothing was specified.
+# Default to Release. project() has already created an empty cache entry, so a plain
+# set(... CACHE) would be ignored; FORCE only when nothing was specified.
 if(NOT CMAKE_BUILD_TYPE)
     set(CMAKE_BUILD_TYPE
         Release
@@ -17,8 +17,8 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 # CUDA
 option(MISO_USE_CUDA "Enable CUDA support" OFF)
 if(MISO_USE_CUDA)
-    # Select GPU architecture before enable_language(CUDA); otherwise CMake
-    # defines the default (52) and this setting is ignored.
+    # Select GPU architecture before enable_language(CUDA); otherwise CMake defines the
+    # default (52) and this setting is ignored.
     if(NOT DEFINED CMAKE_CUDA_ARCHITECTURES)
         set(CMAKE_CUDA_ARCHITECTURES
             native
@@ -39,8 +39,8 @@ if(MISO_USE_CUDA)
     find_package(CUDAToolkit REQUIRED)
     target_link_libraries(MISO INTERFACE CUDA::cudart)
     target_compile_definitions(MISO INTERFACE MISO_USE_CUDA)
-    target_compile_options(
-        MISO INTERFACE $<$<COMPILE_LANGUAGE:CUDA>:--expt-extended-lambda>)
+    target_compile_options(MISO
+                           INTERFACE $<$<COMPILE_LANGUAGE:CUDA>:--expt-extended-lambda>)
 endif(MISO_USE_CUDA)
 
 # MPI

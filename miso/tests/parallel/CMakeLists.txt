@@ -8,16 +8,12 @@ function(miso_add_tests pattern suffix)
 
         add_executable(${target_name} ${test_src})
 
-        target_include_directories(${target_name}
-                                   PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+        target_include_directories(${target_name} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
         target_compile_definitions(
             ${target_name}
-            PRIVATE
-                CONFIG_DIR="${CMAKE_CURRENT_SOURCE_DIR}/config/"
-                INPUT_DATA_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../../../input_data/"
-        )
-        target_link_libraries(${target_name} PRIVATE MISO::MISO
-                                                     doctest::doctest)
+            PRIVATE CONFIG_DIR="${CMAKE_CURRENT_SOURCE_DIR}/config/"
+                    INPUT_DATA_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../../../input_data/")
+        target_link_libraries(${target_name} PRIVATE MISO::MISO doctest::doctest)
 
         # Number of MPI processes (the configs of hd1d_shock_tube use 1 process)
         set(mpi_num_procs 2)
@@ -31,8 +27,7 @@ function(miso_add_tests pattern suffix)
         endif()
         set(mpi_cmd ${CMAKE_SOURCE_DIR}/shared/mpiexec_with_env.sh
                     ${MPIEXEC_NUMPROC_FLAG} ${mpi_num_procs})
-        add_test(NAME ${target_name} COMMAND ${mpi_cmd}
-                                             $<TARGET_FILE:${target_name}>)
+        add_test(NAME ${target_name} COMMAND ${mpi_cmd} $<TARGET_FILE:${target_name}>)
     endforeach(test_src)
 endfunction(miso_add_tests)
 
