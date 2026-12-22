@@ -4,8 +4,8 @@ cmake_minimum_required(VERSION 3.18)
 get_filename_component(project_name ${CMAKE_CURRENT_SOURCE_DIR} NAME)
 project(${project_name})
 
-# Default to Release. project() has already created an empty cache entry, so a plain
-# set(... CACHE) would be ignored; FORCE only when nothing was specified.
+# Default to Release. project() has already created an empty cache entry, so a
+# plain set(... CACHE) would be ignored; FORCE only when nothing was specified.
 if(NOT CMAKE_BUILD_TYPE)
     set(CMAKE_BUILD_TYPE
         Release
@@ -17,8 +17,8 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 option(USE_CUDA "Enable CUDA support" OFF)
 if(USE_CUDA)
-    # Select GPU architecture before enable_language(CUDA); otherwise CMake defines the
-    # default (52) and this setting is ignored.
+    # Select GPU architecture before enable_language(CUDA); otherwise CMake
+    # defines the default (52) and this setting is ignored.
     if(NOT DEFINED CMAKE_CUDA_ARCHITECTURES)
         set(CMAKE_CUDA_ARCHITECTURES
             native
